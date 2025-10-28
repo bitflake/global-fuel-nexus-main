@@ -1,10 +1,23 @@
 import Navigation from "@/components/Navigation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Download, CheckCircle, AlertCircle, TrendingUp } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  CheckCircle,
+  AlertCircle,
+  TrendingUp,
+} from "lucide-react";
 import heroImage from "@/assets/oil-tanker-terminal.jpg";
 import productsInfographic from "@/assets/petroleum-products-infographic.jpg";
+import { scrollToContact } from "@/lib/scrollToContact";
 
 const Products = () => {
   const productCategories = [
@@ -17,15 +30,15 @@ const Products = () => {
           origin: "North Sea",
           availability: "Available",
           price: "Market Price",
-          description: "Premium light sweet crude oil benchmark"
+          description: "Premium light sweet crude oil benchmark",
         },
         {
-          name: "WTI Crude", 
+          name: "WTI Crude",
           specifications: "API: 39.6°, Sulfur: 0.24%",
           origin: "USA",
           availability: "Available",
-          price: "Market Price", 
-          description: "West Texas Intermediate light crude oil"
+          price: "Market Price",
+          description: "West Texas Intermediate light crude oil",
         },
         {
           name: "Dubai Crude",
@@ -33,9 +46,9 @@ const Products = () => {
           origin: "UAE",
           availability: "Available",
           price: "Market Price",
-          description: "Medium sour crude oil benchmark for Asia"
-        }
-      ]
+          description: "Medium sour crude oil benchmark for Asia",
+        },
+      ],
     },
     {
       category: "Refined Products",
@@ -46,25 +59,25 @@ const Products = () => {
           origin: "Global Refineries",
           availability: "Available",
           price: "Quote on Request",
-          description: "Aviation turbine fuel for commercial aircraft"
+          description: "Aviation turbine fuel for commercial aircraft",
         },
         {
           name: "Ultra Low Sulfur Diesel",
           specifications: "EN590, ASTM D975",
-          origin: "Global Refineries", 
+          origin: "Global Refineries",
           availability: "Available",
           price: "Market Price",
-          description: "High-quality diesel fuel for automotive use"
+          description: "High-quality diesel fuel for automotive use",
         },
         {
           name: "Marine Gas Oil",
           specifications: "ISO 8217 DMA/DMZ",
           origin: "Global Refineries",
-          availability: "Available", 
+          availability: "Available",
           price: "Quote on Request",
-          description: "Marine fuel for ship engines"
-        }
-      ]
+          description: "Marine fuel for ship engines",
+        },
+      ],
     },
     {
       category: "Gas Products",
@@ -75,15 +88,16 @@ const Products = () => {
           origin: "Global Suppliers",
           availability: "Available",
           price: "Market Price",
-          description: "Liquefied petroleum gas for various applications"
+          description: "Liquefied petroleum gas for various applications",
         },
         {
           name: "Butane",
           specifications: "Commercial Grade",
-          origin: "Global Suppliers", 
+          origin: "Global Suppliers",
           availability: "Available",
           price: "Market Price",
-          description: "Liquefied petroleum gas for blending and petrochemicals"
+          description:
+            "Liquefied petroleum gas for blending and petrochemicals",
         },
         {
           name: "Natural Gas",
@@ -91,9 +105,9 @@ const Products = () => {
           origin: "Global Suppliers",
           availability: "Available",
           price: "Market Price",
-          description: "Clean burning natural gas for power generation"
-        }
-      ]
+          description: "Clean burning natural gas for power generation",
+        },
+      ],
     },
     {
       category: "Petrochemicals",
@@ -103,16 +117,16 @@ const Products = () => {
           specifications: "HDPE, LDPE, LLDPE",
           origin: "Global Producers",
           availability: "Available",
-          price: "Quote on Request", 
-          description: "Plastic resins for manufacturing applications"
+          price: "Quote on Request",
+          description: "Plastic resins for manufacturing applications",
         },
         {
           name: "Polypropylene",
           specifications: "Homopolymer, Copolymer",
           origin: "Global Producers",
-          availability: "Available", 
+          availability: "Available",
           price: "Quote on Request",
-          description: "Versatile thermoplastic for various industries"
+          description: "Versatile thermoplastic for various industries",
         },
         {
           name: "Ethylene Glycol",
@@ -120,54 +134,64 @@ const Products = () => {
           origin: "Global Producers",
           availability: "Available",
           price: "Market Price",
-          description: "Chemical intermediate for polyester production"
-        }
-      ]
-    }
+          description: "Chemical intermediate for polyester production",
+        },
+      ],
+    },
   ];
 
   const certifications = [
     "ISO 9001:2015 Quality Management",
-    "ISO 14001:2015 Environmental Management", 
+    "ISO 14001:2015 Environmental Management",
     "OHSAS 18001 Occupational Health & Safety",
     "API Q1 Petroleum Industry Quality",
-    "ISCC Sustainability Certification"
+    "ISCC Sustainability Certification",
   ];
 
   const getAvailabilityColor = (availability: string) => {
     switch (availability) {
-      case "Available": return "bg-green-500";
-      case "Limited": return "bg-yellow-500";
-      case "Out of Stock": return "bg-red-500";
-      default: return "bg-gray-500";
+      case "Available":
+        return "bg-green-500";
+      case "Limited":
+        return "bg-yellow-500";
+      case "Out of Stock":
+        return "bg-red-500";
+      default:
+        return "bg-gray-500";
     }
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
+
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-16">
-        <div 
+        <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroImage})` }}
         />
         <div className="absolute inset-0 bg-gradient-overlay" />
-        
+
         <div className="relative z-10 container mx-auto px-4 text-center text-white">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
             Premium Petroleum Products
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90 animate-slide-up">
-            Comprehensive portfolio of crude oil, refined products, and petrochemicals from trusted global sources
+            Comprehensive portfolio of crude oil, refined products, and
+            petrochemicals from trusted global sources
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button variant="hero" size="lg" className="animate-slide-up">
               Download Catalog
               <Download className="ml-2 w-5 h-5" />
             </Button>
-            <Button variant="outline" size="lg" className="text-white border-white hover:bg-white hover:text-primary animate-slide-up">
+            <Button
+              variant="outline"
+              size="lg"
+              className="text-white border-white hover:bg-white hover:text-primary animate-slide-up"
+              onClick={scrollToContact}
+            >
               Request Quote
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
@@ -184,7 +208,10 @@ const Products = () => {
                 Comprehensive Product Range
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
-                Our extensive product portfolio spans the entire petroleum value chain, from crude oil sourcing to specialized petrochemical derivatives. We maintain strategic relationships with leading refineries and producers worldwide.
+                Our extensive product portfolio spans the entire petroleum value
+                chain, from crude oil sourcing to specialized petrochemical
+                derivatives. We maintain strategic relationships with leading
+                refineries and producers worldwide.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="flex items-center space-x-2">
@@ -205,7 +232,7 @@ const Products = () => {
                 </div>
               </div>
             </div>
-            
+
             <div className="relative">
               <img
                 src={productsInfographic}
@@ -225,47 +252,72 @@ const Products = () => {
               Product Categories
             </h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Browse our comprehensive selection of petroleum products with detailed specifications and real-time availability
+              Browse our comprehensive selection of petroleum products with
+              detailed specifications and real-time availability
             </p>
           </div>
 
           <div className="space-y-12">
             {productCategories.map((category, categoryIndex) => (
-              <div key={categoryIndex} className="bg-background rounded-lg p-6 shadow-corporate">
+              <div
+                key={categoryIndex}
+                className="bg-background rounded-lg p-6 shadow-corporate"
+              >
                 <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center">
                   <TrendingUp className="w-6 h-6 mr-2 text-primary" />
                   {category.category}
                 </h3>
-                
+
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {category.products.map((product, productIndex) => (
-                    <Card key={productIndex} className="hover:shadow-lg transition-all duration-300 border-border">
+                    <Card
+                      key={productIndex}
+                      className="hover:shadow-lg transition-all duration-300 border-border"
+                    >
                       <CardHeader>
                         <div className="flex items-center justify-between mb-2">
-                          <CardTitle className="text-lg text-foreground">{product.name}</CardTitle>
-                          <Badge 
-                            variant="secondary" 
-                            className={`${getAvailabilityColor(product.availability)} text-white`}
+                          <CardTitle className="text-lg text-foreground">
+                            {product.name}
+                          </CardTitle>
+                          <Badge
+                            variant="secondary"
+                            className={`${getAvailabilityColor(
+                              product.availability
+                            )} text-white`}
                           >
                             {product.availability}
                           </Badge>
                         </div>
-                        <CardDescription className="text-muted-foreground">{product.description}</CardDescription>
+                        <CardDescription className="text-muted-foreground">
+                          {product.description}
+                        </CardDescription>
                       </CardHeader>
                       <CardContent className="space-y-3">
                         <div className="text-sm">
-                          <strong className="text-foreground">Specifications:</strong>
-                          <p className="text-muted-foreground">{product.specifications}</p>
+                          <strong className="text-foreground">
+                            Specifications:
+                          </strong>
+                          <p className="text-muted-foreground">
+                            {product.specifications}
+                          </p>
                         </div>
                         <div className="text-sm">
                           <strong className="text-foreground">Origin:</strong>
-                          <p className="text-muted-foreground">{product.origin}</p>
+                          <p className="text-muted-foreground">
+                            {product.origin}
+                          </p>
                         </div>
                         <div className="text-sm">
                           <strong className="text-foreground">Price:</strong>
-                          <p className="text-muted-foreground">{product.price}</p>
+                          <p className="text-muted-foreground">
+                            {product.price}
+                          </p>
                         </div>
-                        <Button variant="outline" className="w-full">
+                        <Button
+                          variant="outline"
+                          className="w-full"
+                          onClick={scrollToContact}
+                        >
                           Get Quote
                         </Button>
                       </CardContent>
@@ -286,7 +338,8 @@ const Products = () => {
               Quality Certifications
             </h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Our commitment to quality is backed by internationally recognized certifications and standards
+              Our commitment to quality is backed by internationally recognized
+              certifications and standards
             </p>
           </div>
 
@@ -310,13 +363,19 @@ const Products = () => {
             Need a Custom Solution?
           </h2>
           <p className="text-lg mb-8 max-w-2xl mx-auto opacity-90">
-            Our team of experts can help you find the right petroleum products for your specific requirements. Contact us for personalized recommendations and competitive pricing.
+            Our team of experts can help you find the right petroleum products
+            for your specific requirements. Contact us for personalized
+            recommendations and competitive pricing.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button variant="secondary" size="lg">
               Speak with Expert
             </Button>
-            <Button variant="outline" size="lg" className="text-primary border-primary-foreground hover:bg-primary-foreground hover:text-primary">
+            <Button
+              variant="outline"
+              size="lg"
+              className="text-primary border-primary-foreground hover:bg-primary-foreground hover:text-primary"
+            >
               Download Specifications
             </Button>
           </div>

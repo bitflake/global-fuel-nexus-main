@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <title>New Request / Application</title> -->
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 600px;
+        margin: 20px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        border-top: 5px solid #25adaf;
+      }
+      .header {
+        text-align: center;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #eeeeee;
+      }
+      .header h2 {
+        margin: 0;
+        color: #333;
+      }
+      .content {
+        padding: 20px 0;
+      }
+      .details {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        line-height: 1.6;
+      }
+      .details p {
+        margin: 8px 0;
+        font-size: 15px;
+        color: #555;
+      }
+      .details strong {
+        color: #222;
+      }
+      .cta {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .cta a {
+        background: #007bff;
+        color: #ffffff;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px;
+        display: inline-block;
+      }
+      .cta a:hover {
+        background: #0056b3;
+      }
+      .footer {
+        text-align: left;
+        margin-top: 25px;
+        padding-top: 15px;
+        font-size: 14px;
+        color: #25adaf;
+        border-top: 2px solid #eeeeee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h2>New Contact Request Received</h2>
+        <p style="color: #666">
+          You have been contacted via your website A&J Beric Associates
+        </p>
+      </div>
+
+      <div class="content">
+        <p>Hello,</p>
+        <p>Below are the details :</p>
+
+        <div class="details">
+          <p><strong>👤 Contact Name:</strong> {{name}}</p>
+          <p>
+            <strong>✉️ Email:</strong>
+            <a href="#"> {{email}} </a>
+          </p>
+          <p><strong>📞 Phone:</strong> {{phone}}</p>
+          <p><strong>📌 Practice Area:</strong> {{practiceArea}}</p>
+          <h6>{{message}}</h6>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Best regards,</p>
+        <p><strong>A&J Beric Associates</strong></p>
+      </div>
+      <!-- <h6>
+        DISCLAIMER: This e-mail may contain confidential information that may
+        include protected health information as that term is defined under the
+        Health Insurance Portability and Accountability Act of 1996 ("HIPAA"),
+        and is being transmitted exclusively to the person(s) named above
+        subject to applicable HIPAA and other legal requirements governing the
+        confidentiality of such information. If you are the recipient of this
+        e-mail, you are hereby notified that any unauthorized use,
+        dissemination, copying, disclosure or redisclosure of the information
+        contained herein is expressly prohibited. If you are not the intended
+        recipient of this e-mail, or the employee or agent responsible for the
+        delivery of it to the intended recipient, please promptly delete this
+        message and notify the sender by e-mail. Thank you.
+      </h6> -->
+    </div>
+  </body>
+</html>

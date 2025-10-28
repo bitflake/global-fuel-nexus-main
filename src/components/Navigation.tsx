@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { scrollToContact } from "@/lib/scrollToContact";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -71,7 +72,7 @@ const Navigation = () => {
                 +1 (555) 123-FUEL
               </span>
             </div>
-            <Button variant="hero" size="sm">
+            <Button variant="hero" size="sm" onClick={scrollToContact}>
               Get Quote
             </Button>
           </div>
@@ -133,7 +134,11 @@ const Navigation = () => {
                   <span className="text-muted-foreground">24/7:</span>
                   <span className="font-semibold">+1 (555) 123-FUEL</span>
                 </div>
-                <Button variant="hero" className="w-full">
+                <Button
+                  variant="hero"
+                  className="w-full"
+                  onClick={scrollToContact}
+                >
                   Get Quote
                 </Button>
               </div>

@@ -1,19 +1,26 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Fuel, 
-  Plane, 
-  Ship, 
-  Flame, 
-  Factory, 
+import {
+  Fuel,
+  Plane,
+  Ship,
+  Flame,
+  Factory,
   Beaker,
   CheckCircle,
   ArrowRight,
   FileText,
-  Award
+  Award,
 } from "lucide-react";
 import { useState } from "react";
+import { scrollToContact } from "@/lib/scrollToContact";
 
 const ProductPortfolio = () => {
   const [activeCategory, setActiveCategory] = useState("crude");
@@ -24,7 +31,7 @@ const ProductPortfolio = () => {
     { id: "marine", label: "Marine Fuels", icon: Ship },
     { id: "gas", label: "LPG & Gas", icon: Flame },
     { id: "petrochemicals", label: "Petrochemicals", icon: Factory },
-    { id: "specialty", label: "Specialty Products", icon: Beaker }
+    { id: "specialty", label: "Specialty Products", icon: Beaker },
   ];
 
   const products = {
@@ -38,10 +45,10 @@ const ProductPortfolio = () => {
         specifications: ["ASTM D4057", "IP 051", "ASTM D4177"],
         availability: "Available",
         minOrder: "25,000 BBL",
-        delivery: "Pipeline, Tanker"
+        delivery: "Pipeline, Tanker",
       },
       {
-        name: "Brent Crude Oil", 
+        name: "Brent Crude Oil",
         grade: "Light Sweet Crude",
         api: "38.3° API",
         sulfur: "< 0.37%",
@@ -49,8 +56,8 @@ const ProductPortfolio = () => {
         specifications: ["BS 2000", "IP 365", "ASTM D4294"],
         availability: "Available",
         minOrder: "50,000 BBL",
-        delivery: "Tanker, Pipeline"
-      }
+        delivery: "Tanker, Pipeline",
+      },
     ],
     aviation: [
       {
@@ -62,19 +69,19 @@ const ProductPortfolio = () => {
         specifications: ["ASTM D1655", "DEF STAN 91-91", "AFQRJOS"],
         availability: "Available",
         minOrder: "1,000 MT",
-        delivery: "Airport Delivery"
+        delivery: "Airport Delivery",
       },
       {
         name: "Jet A Fuel",
         grade: "Kerosene Type",
-        flashPoint: "> 38°C", 
+        flashPoint: "> 38°C",
         freezePoint: "< -40°C",
         origin: "USA",
         specifications: ["ASTM D1655", "AFQRJOS"],
-        availability: "Available", 
+        availability: "Available",
         minOrder: "500 MT",
-        delivery: "Airport Delivery"
-      }
+        delivery: "Airport Delivery",
+      },
     ],
     marine: [
       {
@@ -86,7 +93,7 @@ const ProductPortfolio = () => {
         specifications: ["ISO 8217", "EN 590"],
         availability: "Available",
         minOrder: "500 MT",
-        delivery: "Bunkering"
+        delivery: "Bunkering",
       },
       {
         name: "Heavy Fuel Oil",
@@ -96,9 +103,9 @@ const ProductPortfolio = () => {
         origin: "Singapore",
         specifications: ["ISO 8217", "MARPOL"],
         availability: "Available",
-        minOrder: "1,000 MT", 
-        delivery: "Ship-to-Ship"
-      }
+        minOrder: "1,000 MT",
+        delivery: "Ship-to-Ship",
+      },
     ],
     gas: [
       {
@@ -110,7 +117,7 @@ const ProductPortfolio = () => {
         specifications: ["ASTM D1835", "EN 589"],
         availability: "Available",
         minOrder: "2,000 MT",
-        delivery: "LPG Carrier"
+        delivery: "LPG Carrier",
       },
       {
         name: "Natural Gas",
@@ -121,8 +128,8 @@ const ProductPortfolio = () => {
         specifications: ["ASTM D3588", "GPA 2145"],
         availability: "Available",
         minOrder: "10 MMCF",
-        delivery: "Pipeline"
-      }
+        delivery: "Pipeline",
+      },
     ],
     petrochemicals: [
       {
@@ -134,7 +141,7 @@ const ProductPortfolio = () => {
         specifications: ["ASTM D86", "ASTM D5769"],
         availability: "Available",
         minOrder: "5,000 MT",
-        delivery: "Tanker"
+        delivery: "Tanker",
       },
       {
         name: "Ethylene",
@@ -145,8 +152,8 @@ const ProductPortfolio = () => {
         specifications: ["ASTM D2505", "ISO 8028"],
         availability: "Limited",
         minOrder: "1,000 MT",
-        delivery: "Specialized Tanker"
-      }
+        delivery: "Specialized Tanker",
+      },
     ],
     specialty: [
       {
@@ -158,7 +165,7 @@ const ProductPortfolio = () => {
         specifications: ["ASTM D1655", "DEF STAN 91-87"],
         availability: "Limited",
         minOrder: "100 MT",
-        delivery: "Secure Transport"
+        delivery: "Secure Transport",
       },
       {
         name: "Racing Fuel",
@@ -169,12 +176,13 @@ const ProductPortfolio = () => {
         specifications: ["FIA Standards", "Custom Blend"],
         availability: "Available",
         minOrder: "50 MT",
-        delivery: "Specialized"
-      }
-    ]
+        delivery: "Specialized",
+      },
+    ],
   };
 
-  const currentProducts = products[activeCategory as keyof typeof products] || [];
+  const currentProducts =
+    products[activeCategory as keyof typeof products] || [];
 
   return (
     <section className="py-20 bg-background">
@@ -185,8 +193,9 @@ const ProductPortfolio = () => {
             Premium Product <span className="text-gold">Portfolio</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive range of petroleum products with certified quality, competitive pricing, 
-            and reliable supply chains across global markets.
+            Comprehensive range of petroleum products with certified quality,
+            competitive pricing, and reliable supply chains across global
+            markets.
           </p>
         </div>
 
@@ -208,15 +217,26 @@ const ProductPortfolio = () => {
         {/* Products Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {currentProducts.map((product, index) => (
-            <Card key={index} className="group hover:shadow-corporate transition-all duration-300 border-0 shadow-sm bg-card/80 backdrop-blur-sm hover:-translate-y-2">
+            <Card
+              key={index}
+              className="group hover:shadow-corporate transition-all duration-300 border-0 shadow-sm bg-card/80 backdrop-blur-sm hover:-translate-y-2"
+            >
               <CardHeader>
                 <div className="flex items-center justify-between mb-4">
                   <CardTitle className="text-xl text-primary group-hover:text-primary-light transition-colors">
                     {product.name}
                   </CardTitle>
-                  <Badge 
-                    variant={product.availability === "Available" ? "default" : "secondary"}
-                    className={product.availability === "Available" ? "bg-green-100 text-green-800 border-green-200" : ""}
+                  <Badge
+                    variant={
+                      product.availability === "Available"
+                        ? "default"
+                        : "secondary"
+                    }
+                    className={
+                      product.availability === "Available"
+                        ? "bg-green-100 text-green-800 border-green-200"
+                        : ""
+                    }
                   >
                     {product.availability}
                   </Badge>
@@ -232,38 +252,48 @@ const ProductPortfolio = () => {
                     <div className="text-sm text-muted-foreground">Grade</div>
                     <div className="font-medium">{product.grade}</div>
                   </div>
-                  
+
                   {product.api && (
                     <div className="space-y-2">
-                      <div className="text-sm text-muted-foreground">API Gravity</div>
+                      <div className="text-sm text-muted-foreground">
+                        API Gravity
+                      </div>
                       <div className="font-medium">{product.api}</div>
                     </div>
                   )}
-                  
+
                   {product.sulfur && (
                     <div className="space-y-2">
-                      <div className="text-sm text-muted-foreground">Sulfur Content</div>
+                      <div className="text-sm text-muted-foreground">
+                        Sulfur Content
+                      </div>
                       <div className="font-medium">{product.sulfur}</div>
                     </div>
                   )}
 
                   {product.flashPoint && (
                     <div className="space-y-2">
-                      <div className="text-sm text-muted-foreground">Flash Point</div>
+                      <div className="text-sm text-muted-foreground">
+                        Flash Point
+                      </div>
                       <div className="font-medium">{product.flashPoint}</div>
                     </div>
                   )}
 
                   {product.octane && (
                     <div className="space-y-2">
-                      <div className="text-sm text-muted-foreground">Octane Rating</div>
+                      <div className="text-sm text-muted-foreground">
+                        Octane Rating
+                      </div>
                       <div className="font-medium">{product.octane}</div>
                     </div>
                   )}
 
                   {product.purity && (
                     <div className="space-y-2">
-                      <div className="text-sm text-muted-foreground">Purity</div>
+                      <div className="text-sm text-muted-foreground">
+                        Purity
+                      </div>
                       <div className="font-medium">{product.purity}</div>
                     </div>
                   )}
@@ -271,10 +301,16 @@ const ProductPortfolio = () => {
 
                 {/* Specifications Standards */}
                 <div className="mb-6">
-                  <div className="text-sm text-muted-foreground mb-2">Quality Standards</div>
+                  <div className="text-sm text-muted-foreground mb-2">
+                    Quality Standards
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {product.specifications.map((spec, specIndex) => (
-                      <Badge key={specIndex} variant="outline" className="text-xs">
+                      <Badge
+                        key={specIndex}
+                        variant="outline"
+                        className="text-xs"
+                      >
                         <Award className="w-3 h-3 mr-1" />
                         {spec}
                       </Badge>
@@ -285,18 +321,27 @@ const ProductPortfolio = () => {
                 {/* Delivery Info */}
                 <div className="grid grid-cols-2 gap-4 mb-6 p-4 bg-secondary/20 rounded-lg">
                   <div>
-                    <div className="text-sm text-muted-foreground">Min. Order</div>
+                    <div className="text-sm text-muted-foreground">
+                      Min. Order
+                    </div>
                     <div className="font-medium">{product.minOrder}</div>
                   </div>
                   <div>
-                    <div className="text-sm text-muted-foreground">Delivery</div>
+                    <div className="text-sm text-muted-foreground">
+                      Delivery
+                    </div>
                     <div className="font-medium">{product.delivery}</div>
                   </div>
                 </div>
 
                 {/* Action Buttons */}
                 <div className="flex space-x-2">
-                  <Button variant="hero" size="sm" className="flex-1 group">
+                  <Button
+                    variant="hero"
+                    size="sm"
+                    className="flex-1 group"
+                    onClick={scrollToContact}
+                  >
                     Request Quote
                     <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
@@ -322,15 +367,20 @@ const ProductPortfolio = () => {
                 Quality Guaranteed • Globally Certified
               </h3>
               <p className="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
-                All products undergo rigorous quality testing and come with comprehensive documentation. 
-                Our ISO-certified processes ensure consistent quality and regulatory compliance worldwide.
+                All products undergo rigorous quality testing and come with
+                comprehensive documentation. Our ISO-certified processes ensure
+                consistent quality and regulatory compliance worldwide.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="gold" size="xl" className="group">
                   Download Product Catalog
                   <FileText className="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" />
                 </Button>
-                <Button variant="outline_gold" size="xl">
+                <Button
+                  variant="outline_gold"
+                  size="xl"
+                  onClick={scrollToContact}
+                >
                   Contact Product Specialist
                 </Button>
               </div>

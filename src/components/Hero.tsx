@@ -2,12 +2,13 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Shield, Clock, Globe } from "lucide-react";
 import heroImage from "@/assets/hero-refinery.jpg";
 import executiveHandshake from "@/assets/executive-handshake.jpg";
+import { scrollToContact } from "@/lib/scrollToContact";
 
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
@@ -20,7 +21,9 @@ const Hero = () => {
           {/* Trust Badge */}
           <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8 border border-white/20">
             <Shield className="w-4 h-4 text-gold" />
-            <span className="text-sm font-medium">20+ Years Trusted by Fortune 500 Companies</span>
+            <span className="text-sm font-medium">
+              20+ Years Trusted by Fortune 500 Companies
+            </span>
           </div>
 
           {/* Main Headline */}
@@ -33,16 +36,22 @@ const Hero = () => {
 
           {/* Subheadline */}
           <p className="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto leading-relaxed">
-            Connecting buyers and sellers worldwide with 24/7 expert brokerage services for crude oil, refined products, and specialty fuels
+            Connecting buyers and sellers worldwide with 24/7 expert brokerage
+            services for crude oil, refined products, and specialty fuels
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button variant="hero" size="xl" className="group">
+            <Button
+              variant="hero"
+              size="xl"
+              className="group"
+              onClick={scrollToContact}
+            >
               Get Instant Quote
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button variant="outline_gold" size="xl">
+            <Button variant="outline_gold" size="xl" onClick={scrollToContact}>
               Contact Our Experts
             </Button>
           </div>
@@ -56,7 +65,7 @@ const Hero = () => {
                 <div className="text-sm text-gray-300">Global Operations</div>
               </div>
             </div>
-            
+
             <div className="flex items-center justify-center space-x-3 bg-white/5 backdrop-blur-sm rounded-lg p-4 border border-white/10">
               <Globe className="w-6 h-6 text-gold" />
               <div>
@@ -64,7 +73,7 @@ const Hero = () => {
                 <div className="text-sm text-gray-300">Worldwide Reach</div>
               </div>
             </div>
-            
+
             <div className="flex items-center justify-center space-x-3 bg-white/5 backdrop-blur-sm rounded-lg p-4 border border-white/10">
               <Shield className="w-6 h-6 text-electric" />
               <div>
@@ -73,19 +82,21 @@ const Hero = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Partnership Trust Visual */}
           <div className="mt-12 relative">
             <div className="flex justify-center">
               <div className="relative">
-                <img 
-                  src={executiveHandshake} 
+                <img
+                  src={executiveHandshake}
                   alt="Professional handshake between petroleum industry executives"
                   className="w-96 h-64 object-cover rounded-2xl border-2 border-white/20 shadow-2xl"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent rounded-2xl flex items-end">
                   <div className="p-6 text-white w-full text-center">
-                    <p className="text-lg font-semibold">Building Trust Through Partnership</p>
+                    <p className="text-lg font-semibold">
+                      Building Trust Through Partnership
+                    </p>
                   </div>
                 </div>
               </div>
