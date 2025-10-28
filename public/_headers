@@ -1,0 +1,25 @@
+/*
+  # Security headers
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  
+  # Cache control for better performance
+  Cache-Control: public, max-age=3600
+
+# Cache static assets longer
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  
+# Don't cache service worker or manifest
+/manifest.json
+  Cache-Control: no-cache
+
+# Sitemap and robots should be fresh
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=86400
+

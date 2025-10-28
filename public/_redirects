@@ -1,0 +1,4 @@
+# Redirect all routes to index.html for client-side routing
+# This ensures that React Router can handle all routes properly
+/*    /index.html   200
+
